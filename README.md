@@ -1,75 +1,123 @@
-# Mini Customer Churn Prediction
+# Customer Churn Prediction
 
-مشروع صغير للمبتدئين في تعلم الآلة. يدرّب نموذج **Logistic Regression** للتنبؤ بما إذا كان عميل شركة اتصالات سيغادر الشركة أم سيستمر.
+A simple machine learning project for predicting customer churn in a telecommunications company using Python and Logistic Regression.
 
-## ماذا يفعل المشروع؟
+## Project Overview
 
-1. يقرأ بيانات العملاء.
-2. يعالج القيم غير الرقمية والمفقودة.
-3. يحوّل الأعمدة النصية إلى تمثيل رقمي.
-4. يقسم البيانات إلى تدريب واختبار.
-5. يدرّب نموذج Logistic Regression واحداً.
-6. يعرض Accuracy وتقرير التصنيف.
-7. يجرّب التنبؤ لعميل واحد من بيانات الاختبار.
+The project uses customer information to predict whether a customer is likely to leave the company.
 
-## الملفات
+It follows a basic machine learning workflow:
+
+1. Load the dataset.
+2. Explore and inspect the data.
+3. Clean missing and invalid values.
+4. Prepare the features and target variable.
+5. Split the dataset into training and testing sets.
+6. Train a Logistic Regression model.
+7. Evaluate the model.
+8. Predict churn for new customer records.
+
+## Dataset
+
+**Dataset:** Telco Customer Churn
+
+**Source:** [Kaggle - Telco Customer Churn](https://www.kaggle.com/datasets/blastchar/telco-customer-churn)
+
+The dataset contains customer information such as:
+
+- Customer tenure
+- Contract type
+- Monthly charges
+- Total charges
+- Internet and phone services
+- Churn status
+
+The target column is `Churn`:
+
+- `Yes` = 1
+- `No` = 0
+
+## Technologies
+
+- Python
+- Pandas
+- Scikit-learn
+
+## Project Structure
 
 ```text
 customer-churn-mini/
+│
 ├── main.py
-├── requirements.txt
 ├── README.md
+├── requirements.txt
 └── .gitignore
 ```
 
-## البيانات
+## Installation
 
-نزّل ملف البيانات من Kaggle:
+Clone the repository:
 
-https://www.kaggle.com/datasets/blastchar/telco-customer-churn
+```bash
+git clone https://github.com/hydarly/customer-churn-predict.git
+cd customer-churn-predict
+```
 
-ضع الملف `WA_Fn-UseC_-Telco-Customer-Churn.csv` بجانب `main.py`، أي في المجلد الرئيسي للمشروع.
+Create and activate a virtual environment:
 
-## التشغيل
+```bash
+python -m venv .venv
+```
 
-أنشئ بيئة افتراضية (اختياري لكنه موصى به):
-
-### Windows
+Windows PowerShell:
 
 ```powershell
-py -m venv .venv
 .venv\Scripts\activate
 ```
 
-ثبّت المكتبات:
+Install dependencies:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-شغّل المشروع:
+## Dataset Setup
+
+Download the dataset from Kaggle and place the CSV file in the project root directory.
+
+Expected filename:
+
+```text
+WA_Fn-UseC_-Telco-Customer-Churn.csv
+```
+
+## Run
+
+Execute the following command:
 
 ```bash
 python main.py
 ```
 
-## مفاهيم ستتعلمها
+## Model
 
-- قراءة البيانات باستخدام Pandas.
-- فصل الخصائص عن المتغير المستهدف.
-- معالجة القيم المفقودة.
-- ترميز البيانات الفئوية.
-- تقسيم البيانات إلى تدريب واختبار.
-- تدريب Logistic Regression.
-- تقييم نموذج التصنيف.
+The project uses Logistic Regression for binary classification.
 
-## ملاحظات
+The model predicts whether a customer is likely to leave the company based on the available customer attributes.
 
-- العمود `customerID` لا يدخل في التدريب لأنه مجرد معرّف للعميل.
-- العمود `Churn` هو المتغير الذي نحاول التنبؤ به.
-- لا توجد نتائج أداء مكتوبة مسبقاً؛ الأرقام التي تظهر تُحسب عند تشغيل البرنامج على البيانات.
-- هذا نموذج تعليمي أولي، ولا ينبغي اعتبار تنبؤاته ضماناً لسلوك العملاء.
+## Evaluation
 
-## مصدر البيانات
+Model performance is evaluated using classification metrics, including:
 
-Telco Customer Churn dataset على Kaggle. راجع شروط صفحة المصدر قبل إعادة توزيع البيانات.
+- Accuracy
+- Precision
+- Recall
+- F1-score
+
+Actual evaluation results are generated when the model is executed.
+
+## Notes
+
+- The dataset is not included in this repository.
+- The virtual environment is excluded from version control.
+- This project is a basic implementation of a customer churn prediction workflow.
