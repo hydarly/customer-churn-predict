@@ -1,7 +1,4 @@
-"""
-Mini Customer Churn Prediction
-A small beginner-friendly classification project.
-"""
+
 
 import pandas as pd
 
